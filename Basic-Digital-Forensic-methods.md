@@ -1,10 +1,12 @@
 # Table of Contents
 
-## Chapter 1. Getting information about running processes
+## Chapter 1. Processes
 
-# Chapter 1.
+# Chapter 1. Processes
 
-## Linux 
+## Getting information about running processes
+
+### ## Linux 
 
 Command: `ps`
 
@@ -40,7 +42,27 @@ If we open another terminal and run the same command the output will look simila
    `4433 pts/1    00:00:00 bash`  
    `4448 pts/1    00:00:00 ps`  
 
+To see all processes running in system we need to use an additional '-f' flag: 
+
+`UID          PID    PPID  C STIME TTY          TIME CMD`  
+`root           1       0  0 08:57 ?        00:00:03 /sbin/init splash`  
+`root           2       0  0 08:57 ?        00:00:00 [kthreadd]`  
+`root           3       2  0 08:57 ?        00:00:00 [rcu_gp]`  
+`root           4       2  0 08:57 ?        00:00:00 [rcu_par_gp]`  
+`root           5       2  0 08:57 ?        00:00:00 [slub_flushwq]`  
+`root           6       2  0 08:57 ?        00:00:00 [netns]`  
+`root           8       2  0 08:57 ?        00:00:00 [kworker/0:0H-events_highpri]`  
+`root          10       2  0 08:57 ?        00:00:00 [mm_percpu_wq]`  
+`root          11       2  0 08:57 ?        00:00:00 [rcu_tasks_rude_]`  
+`root          12       2  0 08:57 ?        00:00:00 [rcu_tasks_trace]`  
+`root          13       2  0 08:57 ?        00:00:00 [ksoftirqd/0]`  
+
+What are other useful flags of 'ps' command?
 How process ids are assigned? 
 Why CPU time is all zeroes?
 What processes are started at startup?
 What processes are started for a current user?
+What is description of each process?
+What is terminal?
+Why there is ? as terminal?
+What is 'C' and 'STIME' columns?
