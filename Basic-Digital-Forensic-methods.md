@@ -6,7 +6,7 @@
 
 ## Getting information about running processes
 
-### ## Linux 
+### Linux 
 
 Command: `ps`
 
@@ -79,6 +79,22 @@ To see all processes running in system we need to use an additional '-f' flag:
 `root          11       2  0 08:57 ?        00:00:00 [rcu_tasks_rude_]`  
 `root          12       2  0 08:57 ?        00:00:00 [rcu_tasks_trace]`  
 `root          13       2  0 08:57 ?        00:00:00 [ksoftirqd/0]`  
+
+#### Showing process tree
+
+It's more convinient to see entire process tree. It can be done by using '-H' flag:
+`igor@igor-MacBookPro:~$ ps -efH`  
+`...`  
+`igor        2011    1206  0 08:57 ?        00:00:04     /usr/libexec/xdg-desktop-portal-gtk`  
+`igor        4342    1206  0 11:22 ?        00:00:25     /usr/libexec/gnome-terminal-server`  
+`igor        4383    4342  0 11:22 pts/0    00:00:00       bash`  
+`igor       11255    4383  0 23:10 pts/0    00:00:00         ps -efH`  
+`igor        4433    4342  0 11:28 pts/1    00:00:00       bash`  
+`igor       11229    4433  0 23:08 pts/1    00:00:00         man ps`  
+`igor       11237   11229  0 23:08 pts/1    00:00:00           pager`  
+`igor       11173    4342  0 22:56 pts/2    00:00:00       bash`  
+`...`  
+It's interesting note from the output that `bash` in each open previously open terminals were started by `gnome-terminal-server` process.
 
 What are other useful flags of 'ps' command?
 How process ids are assigned? 
