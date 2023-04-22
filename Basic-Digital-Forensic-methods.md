@@ -89,3 +89,5 @@ What is description of each process?
 What is terminal?
 Why there is ? as terminal?
 What is 'C' and 'STIME' columns?
+
+## Monitoring changes in a list of running processes
