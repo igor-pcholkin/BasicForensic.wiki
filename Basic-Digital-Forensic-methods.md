@@ -1,6 +1,8 @@
 # Table of Contents
 
 ## Chapter 1. Processes
+## Chapter 2. System Files
+## Chapter 3. Network connections
 
 # Chapter 1. Processes
 
