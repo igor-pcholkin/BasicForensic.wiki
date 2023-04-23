@@ -120,7 +120,7 @@ What is 'C' and 'STIME' columns?
 
 It is useful to have a "baseline" or a "reference snapshot" of a system state to be able compare to.
 It can be done for various reasons including tracking fluctuations or deviations from normal state in performance or security.
-In this case we our interested in taking snapshot of currently running processes. In future we can take another snapshot it order to determine which processes negatively affect perofrmance or suspects of malicious activity.
+In this case we are interested in taking snapshot of currently running processes. In future we can take another snapshot it order to determine which processes negatively affect perofrmance or suspects of malicious activity.
 Snapshots are taken as easily as execution of the following command:
 `ps -e -o pid -o args > ps1`  
 The command takes a current list of processes and writes it to the file ps1. For simplicity we are interested only in process id and command line of the process, hence use of the "-o" option with corresponding values.
