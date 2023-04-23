@@ -126,7 +126,8 @@ Snapshots are taken as easily as execution of the following command:
 The command takes a current list of processes and writes it to the file ps1. For simplicity we are interested only in process id and command line of the process, hence use of the "-o" option with corresponding values.
 Somewhere in future we can take another snapshot using similar command:
 `ps -e -o pid -o args > ps1`  
-Then compare results with a built in "diff" command:
+Then compare results with a built in "diff" command:  
+
 `igor@igor-MacBookPro:~$ diff --suppress-common-lines -y ps1 ps2`  
     `199 [kworker/6:1H-kblockd]				      |	    199 [kworker/6:1H-events_highpri]`  
     `265 [kworker/3:1H-kblockd]				      |	    265 [kworker/3:1H-events_highpri]`  
@@ -140,12 +141,14 @@ Then compare results with a built in "diff" command:
   `65801 [kworker/u16:1-events_unbound]			      |	  65801 [kworker/u16:1-writeback]`  
   `66240 [kworker/0:0-mm_percpu_wq]			      |	  66240 [kworker/0:0-events]`  
   `66349 ps -e -o pid -o args				      |	  66350 ps -e -o pid -o args`  
-The view above shows side-to-side differences between ps1 and ps2 snapshots (at the left and right side respectively).
-The marker "|" shows how previously running process changed,
-">" - shows new processes, 
-"<" - shows terminated processes.
+
+The view above shows side-to-side differences between ps1 and ps2 snapshots (at the left and right side respectively).  
+The marker "|" shows how previously running process changed,  
+">" - shows new processes,  
+"<" - shows terminated processes.  
+
 From the output above we can notice two things:
-- Changed details for kworker process
+- Changed details for kworker process (more on it later)
 - Some processes (bash, man, pages were terminated after closing a terminal window)
 
 
