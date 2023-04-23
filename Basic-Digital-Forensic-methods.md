@@ -64,12 +64,14 @@ shows how to obtain process execution time in milliseconds. Basically the inform
 `7792 93981033055824 93981042782208 140723668331038 140723668331043 140723668331043 140723668332526 0`  
 
 In the example above first we determine how many ticks per second are performed by an internal system clock (CLK_TCK).
-Then we take 'utime' and 'stime' values from the file /proc/4433/stat where 4433 corresponds to process id (bash) we want to know.
-utime and stime are in 13th and 14th column (starting from 0 index) in the file so their values are 0 and 1 respectively.
-Using the formula:  
+Then from the stat command response we are interested in 13th and 14th column (starting from 0 index) which are "utime" and "stime" values.
+These values show how much time process spent in user and kernel modes respectively (0 and 1 in our case).
+Now we can calculate total execution time of the process using the formula:  
 `let cputime=(utime + stime)*1000/clk_tck`  
-a total execution time of the given bash process is about:  
+replacing with exact numbers it is about:  
 `(0 + 1) * 1000 / 100 = 10 milliseconds`  
+
+More detailed expanation of /proc/$pid/stat file can be found using `man 5 proc` command (the `/proc/[pid]/stat` section).
 
 #### Seeing all processes in a system
 
