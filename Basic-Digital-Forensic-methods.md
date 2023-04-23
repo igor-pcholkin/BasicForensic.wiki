@@ -37,12 +37,18 @@ From PID number values we can see that bash was started earlier than ps. In fact
 
 (PPID (parent process id) of `ps -f` 4383 = PID of the bash process).
 
+### Another terminal
+
+TTY column shows a name of terminal which started the process (pts/0).
+
 If we open another terminal and run the same command the output will look similar but different as each terminal will create separate set of processes:
 
 `igor@igor-MacBookPro:~$ ps`  
     `PID TTY          TIME CMD`  
    `4433 pts/1    00:00:00 bash`  
    `4448 pts/1    00:00:00 ps` 
+
+In the new output we can see that terminal name changed to pts/1 and also ids of processes which started within the terminal.
 
 #### Execution time of a process
 
