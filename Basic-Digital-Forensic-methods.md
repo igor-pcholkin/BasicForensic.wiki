@@ -104,8 +104,9 @@ It's more convinient to see entire process tree. It can be done by using '-H' fl
 `igor       11237   11229  0 23:08 pts/1    00:00:00           pager`  
 `igor       11173    4342  0 22:56 pts/2    00:00:00       bash`  
 `...`  
-It's interesting note from the output that `bash` in each open previously open terminals were started by `gnome-terminal-server` process.
+It's interesting to note from the output that `bash` in each previously open terminals was started by a common `gnome-terminal-server` process.
 
+TODO:
 What are other useful flags of 'ps' command?
 How process ids are assigned? 
 Why CPU time is all zeroes?
