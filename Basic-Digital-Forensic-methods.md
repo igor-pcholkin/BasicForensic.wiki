@@ -117,3 +117,35 @@ Why there is ? as terminal?
 What is 'C' and 'STIME' columns?
 
 ## Monitoring changes in a list of running processes
+
+It is useful to have a "baseline" or a "reference snapshot" of a system state to be able compare to.
+It can be done for various reasons including tracking fluctuations or deviations from normal state in performance or security.
+In this case we our interested in taking snapshot of currently running processes. In future we can take another snapshot it order to determine which processes negatively affect perofrmance or suspects of malicious activity.
+Snapshots are taken as easily as execution of the following command:
+`ps -e -o pid -o args > ps1`  
+The command takes a current list of processes and writes it to the file ps1. For simplicity we are interested only in process id and command line of the process, hence use of the "-o" option with corresponding values.
+Somewhere in future we can take another snapshot using similar command:
+`ps -e -o pid -o args > ps1`  
+Then compare results with a built in "diff" command:
+`igor@igor-MacBookPro:~$ diff --suppress-common-lines -y ps1 ps2`  
+    `199 [kworker/6:1H-kblockd]				      |	    199 [kworker/6:1H-events_highpri]`  
+    `265 [kworker/3:1H-kblockd]				      |	    265 [kworker/3:1H-events_highpri]`  
+    `267 [kworker/5:1H-kblockd]				      |	    267 [kworker/5:1H-events_highpri]`  
+    `274 [kworker/2:1H-events_highpri]			      |	    274 [kworker/2:1H-kblockd]`  
+   `3802 [kworker/2:2-mm_percpu_wq]			      |	   3802 [kworker/2:2-events]`  
+  `11541 [kworker/1:0-mm_percpu_wq]			      |	  11541 [kworker/1:0-events]`  
+  `65134 bash						      <`  
+  `65625 man ps						      <`  
+  `65633 pager						      <`  
+  `65801 [kworker/u16:1-events_unbound]			      |	  65801 [kworker/u16:1-writeback]`  
+  `66240 [kworker/0:0-mm_percpu_wq]			      |	  66240 [kworker/0:0-events]`  
+  `66349 ps -e -o pid -o args				      |	  66350 ps -e -o pid -o args`  
+The view above shows side-to-side differences between ps1 and ps2 snapshots (at the left and right side respectively).
+The marker "|" shows how previously running process changed,
+">" - shows new processes, 
+"<" - shows terminated processes.
+From the output above we can notice two things:
+- Changed details for kworker process
+- Some processes (bash, man, pages were terminated after closing a terminal window)
+
+
