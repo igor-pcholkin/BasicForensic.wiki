@@ -37,7 +37,7 @@ From PID number values we can see that bash was started earlier than ps. In fact
 
 (PPID (parent process id) of `ps -f` 4383 = PID of the bash process).
 
-### Another terminal
+#### Another terminal
 
 TTY column shows a name of terminal which started the process (pts/0).
 
