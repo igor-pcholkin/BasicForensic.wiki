@@ -50,9 +50,9 @@ If we open another terminal and run the same command the output will look simila
 
 In the new output we can see that terminal name changed to pts/1 and also ids of processes which started within the terminal.
 
-#### CPU usage of a process
+#### CPU utilization of a process
 
-The "C" column shows how much time (ratio as integer percent) a process spends really executing CPU instructions comparing to total execution time of the process. Most values are 0 because lifetime of each process usually is much more than period of time when process actively uses CPU. Also the number depends on how much process performs a data processing comparing to time when it waits for I/O operation (disk/network read or write) to complete.
+The "C" column shows how much a process is cpu-bound. The value is a ratio of time (integer percent) when process really performs CPU instructions within a time interval. It is common that a process most of time doesn't execute CPU instructions but just sits idle e.g. waiting for I/O operation to complete. So for most processes a value if this column is 0 (truncated integer).
 
 #### Start time of the process
 
