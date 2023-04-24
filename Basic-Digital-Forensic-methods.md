@@ -63,7 +63,7 @@ To show full time (date + time) of the process it is needed to include lstart (S
 
 #### Execution time of a process
 
-Another option we can ask what time actually is shown in the TIME column and why is all zeros?
+Another question we can ask what time actually is shown in the TIME column and why is all zeros?
 The time shown here is a "cumulative execution time" of process given in days:hours:minutes. In given case execution of each process took less than a 1 minute so it rounded down to 0. (Execution here counts only active execution time, when process actually executes any cpu instructions and not just sits idle in memory).
 The following article https://askubuntu.com/questions/1275723/why-is-the-time-000000-for-bash-process-in-ps-command 
 shows how to obtain process execution time in milliseconds. Basically the information can be read from a low level /proc/$pid/stat file:  
