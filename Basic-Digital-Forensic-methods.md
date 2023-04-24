@@ -52,7 +52,7 @@ In the new output we can see that terminal name changed to pts/1 and also ids of
 
 #### CPU utilization of a process
 
-The "C" column shows how much a process is cpu-bound. The value is a ratio of time (integer percent) when process really performs CPU instructions within a time interval. It is common that a process most of time doesn't execute CPU instructions but just sits idle e.g. waiting for I/O operation to complete. So for most processes a value if this column is 0 (truncated integer).
+The "C" column shows how much a process is cpu-bound. The value is a ratio of time (integer percent) when process really performs CPU instructions within a time interval. It is common that a process most of time doesn't execute CPU instructions but just sits idle e.g. waiting for I/O operation to complete. So for most processes a value of this column is 0 (truncated integer).
 
 #### Start time of the process
 
