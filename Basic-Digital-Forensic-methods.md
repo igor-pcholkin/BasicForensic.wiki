@@ -120,13 +120,12 @@ It's interesting to note from the output that `bash` in each previously open ter
 TODO:
 What are other useful flags of 'ps' command?
 How process ids are assigned? 
-Why CPU time is all zeroes?
 What processes are started at startup?
 What processes are started for a current user?
 What is description of each process?
 What is terminal?
 Why there is ? as terminal?
-What is 'C' and 'STIME' columns?
+Why xorg is shown in a separate terminal?
 
 ## Monitoring changes in a list of running processes
 
