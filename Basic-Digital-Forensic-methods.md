@@ -306,9 +306,9 @@ Each rule consists of pattern (filtering logic) and action which executes when g
 The rules are executed in sequence and each rule processes text lines from both files ps1 and ps2 one by one. First each rule processes all lines of the file ps1 then all lines of the file ps2. 
 However in given program filtering conditions and actions within rules ensure that only single rule is executed on each line.
 
-Action in the first rule executes only for the first file. A meaning of built-in awk variables NR and FNR is the following:
-NR - number of processed lines so far (in both files)
-FNR - number of processed lines so far
+Action in the first rule executes only for the first file. A meaning of built-in awk variables NR and FNR is the following:  
+NR - number of processed lines so far (in both files)  
+FNR - number of processed lines so far  
 A difference between NR and FNR is that when the second file (ps2) starts to be processed the counter FNR resets to 0 while value of NR doesn't. The condition NR==FNR evaluates to true only for the first file as starting from the second file FNR will be less than NR. So the action in the first rule will execute only for the 1st file ps1. It "remembers" process with given process id where process id is taken from the 1st column ($1). For that it uses hashtable `file1pids` to incement counter corresponding to given process id. It also stores entire line ($0) inside another hashtable `file1lines`. Other 2 rules should be executed only processing the 2nd file so the final statement of the 1st action (next) allows to skip other 2 rules and go on processing the next line in file ps1.
 
 The second rule applies only for the 2nd file (as already said) but it executes only when a line with the same pid was not encountered before (in 1st file: `file1pids[$1] == $0`). When this condition is true we print current line (`$0`) of the 2nd file as a description of new process stored in snaphot ps2 (`{print ">",$0}`).
