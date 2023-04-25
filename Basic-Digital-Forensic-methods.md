@@ -250,7 +250,7 @@ The marker "|" shows how previously running process changed,
 "<" - shows terminated processes.  
 
 From the output above we can notice two things:
-- Changed details for kworker process (more on it later)
+- changed details for kworker process (more on it later)
 - some processes were terminated and another ones started instead (kworker, ps, chrome)
 
 ### Comparing results using awk command
