@@ -1,8 +1,44 @@
 # Table of Contents
 
+## Chapter 0. Quick overview of tools
 ## Chapter 1. Processes
 ## Chapter 2. System Files
 ## Chapter 3. Network connections
+
+# Chapter 0. Quick overview of tools
+
+## Awk
+
+Awk is a powerful text processing tool and language for easy text manipulation. It can search and extract pieces of information from an arbitrary text. Basic building blocks of awk are fields, rules, actions and patterns. To process text we write awk programs enclosed within single brackets.
+Let's quickly review these terms using example where we will process contents of 'ls' (list files) command.
+Using `ls -al` will produce the following result:  
+`-rw-rw-r--  1 igor igor   173 янв 12 17:21  pp`  
+`-rw-r--r--  1 igor igor   839 мар 23 08:38  .profile`   
+`drwxrwxr-x  3 igor igor  4096 апр  1 09:18  Projects`  
+`-rw-rw-r--  1 igor igor 18845 апр 23 10:26  ps1`  
+`-rw-rw-r--  1 igor igor 18794 апр 23 10:27  ps2`  
+`-rw-rw-r--  1 igor igor 18431 апр 23 11:27  ps3`  
+`-rw-rw-r--  1 igor igor 14142 апр 24 21:16  ps4`  
+
+Suppose from the output above we are only interested in only file/directory name and the size. Also the size should be more than 1000 bytes.
+We can achieve this with the following command:  
+
+`ls -al | awk '$5 > 1000 {print $9,":",$5}'`  
+
+Now the output is the following:  
+
+`Projects : 4096`  
+`ps1 : 18845`  
+`ps2 : 18794`  
+`ps3 : 18431`   
+`ps4 : 14142`  
+
+We used `pattern` $5 > 1000 to filter values of 5th numbered `column` (starting from 1) and perform the `action` "print" on filtered result.
+Together pattern and action formed a `rule`. In given case there were a single rule but potentially there could be given several ones.
+Comprehensive description of awk is out of scope for this book, for more information can take a look here: https://www.gnu.org/software/gawk/manual/gawk.html .
+
+## Diff
+TODO
 
 # Chapter 1. Processes
 
@@ -50,18 +86,7 @@ If we open another terminal and run the same command the output will look simila
 
 In the new output we can see that terminal name changed to pts/1 and also ids of processes which started within the terminal.
 
-#### CPU utilization of a process
-
-The "C" column shows how much a process is cpu-bound. The value is a ratio of time (integer percent) when process really performs CPU instructions within a time interval. It is common that a process most of time doesn't execute CPU instructions but just sits idle e.g. waiting for I/O operation to complete. So for most processes a value of this column is 0 (truncated integer).
-
-#### Start time of the process
-
-Shown in STIME column. Depending on when exactly process started it can show only either the time (only) or the date or the year.
-To show full time (date + time) of the process it is needed to include lstart (STARTED) column to the output, e.g.
-
-`ps -e -o pid -o args -o lstart`
-
-#### Execution time of a process
+#### Cumulated CPU time
 
 Another question we can ask what time actually is shown in the TIME column and why is all zeros?
 The time shown here is a "cumulative execution time" of process given in days:hours:minutes. In given case execution of each process took less than a 1 minute so it rounded down to 0. (Execution here counts only active execution time, when process actually executes any cpu instructions and not just sits idle in memory).
@@ -84,6 +109,32 @@ replacing with exact numbers it is about:
 
 More detailed expanation of /proc/$pid/stat file can be found using `man 5 proc` command (the `/proc/[pid]/stat` section).
 
+#### CPU utilization of a process
+
+The "C" column shows how much a process is cpu-bound. The value is a ratio of time (integer percent) when process really performs CPU instructions within a time interval. It is common that a process most of time doesn't execute CPU instructions but just sits idle e.g. waiting for I/O operation to complete. So for most processes a value of this column is 0 (truncated integer).
+Using previously described awk command we can easily identify all processes with a non zero CPU utilization:  
+
+`igor@igor-MacBookPro:~$ ps -ef | awk ' > 0 {print}'`  
+`UID          PID    PPID  C STIME TTY          TIME CMD`  
+`igor        1984    1956  1 апр22 ?     01:17:10 /opt/google/chrome/chrome --type=gpu-process --crashpad-handler-pid=1948 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --gpu-preferences=WAAAAAAAAAAgAAAIAAAAAAAAAAAAAAAAAABgAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=0,i,3931767864430147280,9006617364089195156,131072`  
+`igor      131041    1599  1 апр24 ?     00:05:55 gnome-system-monitor`  
+`igor      187010    1961 99 06:05 ?        00:07:13 /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=1948 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --lang=ru --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=432 --time-ticks-at-unix-epoch=-1682143028217630 --launch-time-ticks=121862878094 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=0,i,3931767864430147280,9006617364089195156,131072`  
+ 
+
+#### Start time of the process
+
+Shown in STIME column. Depending on when exactly process started it can show only either the time (only) or the date or the year.
+To show full time (date + time) of the process it is needed to include lstart (STARTED) column to the output, e.g.
+
+`ps -e -o pid -o args -o lstart`  
+`PID COMMAND                                      STARTED`  
+`1 /sbin/init splash           Sat Apr 22 08:57:12 2023`  
+`2 [kthreadd]                  Sat Apr 22 08:57:12 2023`  
+`3 [rcu_gp]                    Sat Apr 22 08:57:12 2023`  
+
+
+
+
 #### Seeing all processes in a system
 
 To see all processes running in system we need to use an additional '-f' flag: 
@@ -103,7 +154,8 @@ To see all processes running in system we need to use an additional '-f' flag:
 
 #### Showing process tree
 
-It's more convinient to see entire process tree. It can be done by using '-H' flag:
+It's more convinient to see entire process tree. It can be done by using '-H' flag:  
+
 `igor@igor-MacBookPro:~$ ps -efH`  
 `...`  
 `igor        2011    1206  0 08:57 ?        00:00:04     /usr/libexec/xdg-desktop-portal-gtk`  
