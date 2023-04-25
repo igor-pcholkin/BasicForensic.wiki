@@ -145,9 +145,12 @@ To show full time (date + time) of the process it is needed to include lstart (S
 
 #### Seeing all processes in a system
 
-To see all processes running in system we need to use an additional '-f' flag: 
+To see all processes running in system we need to use an additional '-e' flag:
+
+`igor@igor-MacBookPro:~$ ps -ef`
 
 `UID          PID    PPID  C STIME TTY          TIME CMD`  
+`...`  
 `root           1       0  0 08:57 ?        00:00:03 /sbin/init splash`  
 `root           2       0  0 08:57 ?        00:00:00 [kthreadd]`  
 `root           3       2  0 08:57 ?        00:00:00 [rcu_gp]`  
@@ -159,6 +162,7 @@ To see all processes running in system we need to use an additional '-f' flag:
 `root          11       2  0 08:57 ?        00:00:00 [rcu_tasks_rude_]`  
 `root          12       2  0 08:57 ?        00:00:00 [rcu_tasks_trace]`  
 `root          13       2  0 08:57 ?        00:00:00 [ksoftirqd/0]`  
+`...`  
 
 #### Showing process tree
 
