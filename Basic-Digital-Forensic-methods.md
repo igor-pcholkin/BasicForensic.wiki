@@ -3,7 +3,9 @@
 ## Chapter 0. Quick overview of tools
 ## Chapter 1. Processes
 ## Chapter 2. System Files
-## Chapter 3. Network connections
+## Chapter 3. Application Files
+## Chapter 4. Disks
+## Chapter 5. Network connections
 
 # Chapter 0. Quick overview of tools
 
