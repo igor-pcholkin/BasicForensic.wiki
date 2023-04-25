@@ -267,16 +267,16 @@ Ignoring matching pids at the left/right side could be ok but suppose it is not.
 
 `igor@igor-MacBookPro:~$ awk 'NR==FNR {file1pids[$1]++;file1lines[$1]=$0;next}; file1pids[$1] == 0 {print ">",$0}; file1pids[$1] != 0 && file1lines[$1]!=$0 {printf("%-40s | %s\n", file1lines[$1], $0); }' ps1 ps2`  
 
-    `153 [kworker/4:1H-kblockd]           |     153 [kworker/4:1H-events_highpri]`  
-    `168 [kworker/u17:0-i915_flip]        |     168 [kworker/u17:0+i915_flip]`  
-    `212 [kworker/7:1H-kblockd]           |     212 [kworker/7:1H-events_highpri]`  
-    `264 [kworker/0:1H-kblockd]           |     264 [kworker/0:1H-events_highpri]`  
-  `71409 [kworker/4:2-mm_percpu_wq]       |   71409 [kworker/4:2-events]`  
-  `71495 [kworker/7:2-mm_percpu_wq]       |   71495 [kworker/7:2-events]`  
- `127528 [kworker/1:0-events]             |  127528 [kworker/1:0-kec_query]`  
- `129440 [kworker/3:0-events]             |  129440 [kworker/3:0-mm_percpu_wq]`  
- `129505 [kworker/4:1-kec_query]          |  129505 [kworker/4:1-events]`  
- `131913 [kworker/3:1]                    |  131913 [kworker/3:1-kec_query]`  
+`153 [kworker/4:1H-kblockd]           |     153 [kworker/4:1H-events_highpri]`  
+`168 [kworker/u17:0-i915_flip]        |     168 [kworker/u17:0+i915_flip]`  
+`212 [kworker/7:1H-kblockd]           |     212 [kworker/7:1H-events_highpri]`  
+`264 [kworker/0:1H-kblockd]           |     264 [kworker/0:1H-events_highpri]`  
+`71409 [kworker/4:2-mm_percpu_wq]     |   71409 [kworker/4:2-events]`  
+`71495 [kworker/7:2-mm_percpu_wq]     |   71495 [kworker/7:2-events]`  
+`127528 [kworker/1:0-events]          |  127528 [kworker/1:0-kec_query]`  
+`129440 [kworker/3:0-events]          |  129440 [kworker/3:0-mm_percpu_wq]`  
+`129505 [kworker/4:1-kec_query]       |  129505 [kworker/4:1-events]`  
+`131913 [kworker/3:1]                 |  131913 [kworker/3:1-kec_query]`  
 `>  132780 [kworker/u16:2-events_power_efficient]`  
 `>  132795 [kworker/5:2-events]`  
 `>  132817 [kworker/u16:0-events_unbound]`  
