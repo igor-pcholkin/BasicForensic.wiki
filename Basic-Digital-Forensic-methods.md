@@ -11,7 +11,8 @@
 
 Awk is a powerful text processing tool and language for easy text manipulation. It can search and extract pieces of information from an arbitrary text. Basic building blocks of awk are fields, rules, actions and patterns. To process text we write awk programs enclosed within single brackets.
 Let's quickly review these terms using example where we will process contents of 'ls' (list files) command.
-Using `ls -al` will produce the following result:  
+Using `ls -al` command will produce the following result:
+
 `-rw-rw-r--  1 igor igor   173 янв 12 17:21  pp`  
 `-rw-r--r--  1 igor igor   839 мар 23 08:38  .profile`   
 `drwxrwxr-x  3 igor igor  4096 апр  1 09:18  Projects`  
