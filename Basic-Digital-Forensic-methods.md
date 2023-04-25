@@ -208,31 +208,31 @@ Somewhere in future we can take another snapshot using similar command:
 `igor@igor-MacBookPro:~$ diff --suppress-common-lines -y ps1 ps2`  
 
 `153 [kworker/4:1H-kblockd]				      |	    153 [kworker/4:1H-events_highpri]`  
-    `168 [kworker/u17:0-i915_flip]			      |	    168 [kworker/u17:0+i915_flip]`  
-    `212 [kworker/7:1H-kblockd]				      |	    212 [kworker/7:1H-events_highpri]`  
-    `264 [kworker/0:1H-kblockd]				      |	    264 [kworker/0:1H-events_highpri]`  
-  `71409 [kworker/4:2-mm_percpu_wq]			      |	  71409 [kworker/4:2-events]`  
-  `71414 [kworker/3:2-events]				      |	  71495 [kworker/7:2-events]`  
-  `71495 [kworker/7:2-mm_percpu_wq]			      <`  
-  `71531 [kworker/6:4-events]				      <`  
- `127528 [kworker/1:0-events]				      |	 127528 [kworker/1:0-kec_query]`  
- `129440 [kworker/3:0-events]				      |	 129440 [kworker/3:0-mm_percpu_wq]`  
- `129446 [kworker/1:1-mm_percpu_wq]			      |	 129505 [kworker/4:1-events]`  
- `129505 [kworker/4:1-kec_query]				      <`  
- `130098 [kworker/u16:1-i915]				      <`  
- `130236 [kworker/5:0-events]				      <`  
- `130335 [kworker/u16:0-kec]				      <`  
- `131713 [kworker/0:1-events]				      <`  
- `131772 /opt/google/chrome/chrome --type=renderer --crashpad- <`  
- `131827 [kworker/u16:3-ext4-rsv-conversion]		      <`  
- `131895 [kworker/5:1-events]				      |	 131913 [kworker/3:1-kec_query]`  
- `131904 [kworker/u16:2]					      |	 132780 [kworker/u16:2-events_power_efficient]`  
- `131909 [kworker/0:2]					      |	 132795 [kworker/5:2-events]`  
- `131910 [kworker/6:0]					      |	 132817 [kworker/u16:0-events_unbound]`  
- `131911 [kworker/1:2]					      |	 132837 [kworker/6:0-events]`  
- `131913 [kworker/3:1]					      |	 132857 [kworker/u16:3-events_power_efficient]`  
- `131928 [kworker/5:2-events]				      |	 132902 [kworker/1:1-events]`  
- `131929 ps -e -o pid -o args				      |	 132905 [kworker/5:0-events]`  
+`168 [kworker/u17:0-i915_flip]			              |	    168 [kworker/u17:0+i915_flip]`  
+`212 [kworker/7:1H-kblockd]				      |	    212 [kworker/7:1H-events_highpri]`  
+`264 [kworker/0:1H-kblockd]				      |	    264 [kworker/0:1H-events_highpri]`  
+`71409 [kworker/4:2-mm_percpu_wq]			      |	  71409 [kworker/4:2-events]`  
+`71414 [kworker/3:2-events]				      |	  71495 [kworker/7:2-events]`  
+`71495 [kworker/7:2-mm_percpu_wq]			      <`  
+`71531 [kworker/6:4-events]				      <`  
+`127528 [kworker/1:0-events]				      |	 127528 [kworker/1:0-kec_query]`  
+`129440 [kworker/3:0-events]				      |	 129440 [kworker/3:0-mm_percpu_wq]`  
+`129446 [kworker/1:1-mm_percpu_wq]			      |	 129505 [kworker/4:1-events]`  
+`129505 [kworker/4:1-kec_query]				      <`  
+`130098 [kworker/u16:1-i915]				      <`  
+`130236 [kworker/5:0-events]				      <`  
+`130335 [kworker/u16:0-kec]				      <`  
+`131713 [kworker/0:1-events]				      <`  
+`131772 /opt/google/chrome/chrome --type=renderer --crashpad- <`  
+`131827 [kworker/u16:3-ext4-rsv-conversion]		      <`  
+`131895 [kworker/5:1-events]				      |	 131913 [kworker/3:1-kec_query]`  
+`131904 [kworker/u16:2]					      |	 132780 [kworker/u16:2-events_power_efficient]`  
+`131909 [kworker/0:2]					      |	 132795 [kworker/5:2-events]`  
+`131910 [kworker/6:0]					      |	 132817 [kworker/u16:0-events_unbound]`  
+`131911 [kworker/1:2]					      |	 132837 [kworker/6:0-events]`  
+`131913 [kworker/3:1]					      |	 132857 [kworker/u16:3-events_power_efficient]`  
+`131928 [kworker/5:2-events]				      |	 132902 [kworker/1:1-events]`  
+`131929 ps -e -o pid -o args				      |	 132905 [kworker/5:0-events]`  
 							      `>	 132923 [kworker/0:3-events]`  
 							      `>	 132952 [kworker/2:1]`  
 							      `>	 132954 [kworker/1:2]`  
