@@ -57,11 +57,11 @@ ps command without arguments produces very rudimentary information. Here is extr
 
 If the ps command was the first command run in console window then the output will look like:
 
-`igor@igor-MacBookPro:~$ ps`  
+`igor@igor-MacBookPro:~$ ps`
 
-    `PID TTY          TIME CMD`  
-   `4383 pts/0    00:00:00 bash`  
-   `4394 pts/0    00:00:00 ps`  
+`PID TTY          TIME CMD`  
+`4383 pts/0    00:00:00 bash`  
+`4394 pts/0    00:00:00 ps`  
 
 The bash is the process which starts when a new console windows (terminal) is started. And ps is a process which executes the ps command.
 From PID number values we can see that bash was started earlier than ps. In fact
@@ -93,10 +93,14 @@ In the new output we can see that terminal name changed to pts/1 and also ids of
 Another question we can ask what time actually is shown in the TIME column and why is all zeros?
 The time shown here is a "cumulative execution time" of process given in days:hours:minutes. In given case execution of each process took less than a 1 minute so it rounded down to 0. (Execution here counts only active execution time, when process actually executes any cpu instructions and not just sits idle in memory).
 The following article https://askubuntu.com/questions/1275723/why-is-the-time-000000-for-bash-process-in-ps-command 
-shows how to obtain process execution time in milliseconds. Basically the information can be read from a low level /proc/$pid/stat file:  
-`igor@igor-MacBookPro:~$ getconf CLK_TCK`  
-`100`  
-`igor@igor-MacBookPro:~$ cat /proc/4433/stat |more`  
+shows how to obtain process execution time in milliseconds. Basically the information can be read from a low level /proc/$pid/stat file:
+ 
+`igor@igor-MacBookPro:~$ getconf CLK_TCK`
+
+`100`
+
+`igor@igor-MacBookPro:~$ cat /proc/4433/stat |more`
+
 `4433 (bash) S 4342 4433 4433 34817 5295 4194304 1086 6638 0 0 0 1 17 7 20 0 1 0 907807 14270464 1354 18446744073709`  
 `551615 93981031849984 93981032763149 140723668330208 0 0 0 65536 3686404 1266761467 1 0 0 17 3 0 0 0 0 0 9398103300`  
 `7792 93981033055824 93981042782208 140723668331038 140723668331043 140723668331043 140723668332526 0`  
