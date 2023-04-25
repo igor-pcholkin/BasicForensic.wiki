@@ -201,7 +201,7 @@ Snapshots are taken as easily as execution of the following command:
 `ps -e -o pid -o args > ps1`  
 The command takes a current list of processes and writes it to the file ps1. For simplicity we are interested only in process id and command line of the process, hence use of the "-o" option with corresponding values.
 Somewhere in future we can take another snapshot using similar command:
-`ps -e -o pid -o args > ps1`  
+`ps -e -o pid -o args > ps2`  
 
 ### Comparing results using diff command
 
