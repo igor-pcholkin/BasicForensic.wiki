@@ -58,6 +58,7 @@ ps command without arguments produces very rudimentary information. Here is extr
 If the ps command was the first command run in console window then the output will look like:
 
 `igor@igor-MacBookPro:~$ ps`  
+
     `PID TTY          TIME CMD`  
    `4383 pts/0    00:00:00 bash`  
    `4394 pts/0    00:00:00 ps`  
@@ -67,6 +68,7 @@ From PID number values we can see that bash was started earlier than ps. In fact
 `ps -f` (give more info in extra columns) shows that bash is a parent process for ps:
 
 `igor@igor-MacBookPro:~$ ps -f`  
+
 `UID          PID    PPID  C STIME TTY          TIME CMD`  
 `igor        4383    4342  0 11:22 pts/0    00:00:00 bash`  
 `igor        4472    4383  0 11:37 pts/0    00:00:00 ps -f`  
@@ -115,6 +117,7 @@ The "C" column shows how much a process is cpu-bound. The value is a ratio of ti
 Using previously described awk command we can easily identify all processes with a non zero CPU utilization:  
 
 `igor@igor-MacBookPro:~$ ps -ef | awk ' > 0 {print}'`  
+
 `UID          PID    PPID  C STIME TTY          TIME CMD`  
 `igor        1984    1956  1 апр22 ?     01:17:10 /opt/google/chrome/chrome --type=gpu-process --crashpad-handler-pid=1948 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --gpu-preferences=WAAAAAAAAAAgAAAIAAAAAAAAAAAAAAAAAABgAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAAAAAAAAAAIAAAAAAAAAABAAAAAAAAAAgAAAAAAAAACAAAAAAAAAAIAAAAAAAAAA== --shared-files --field-trial-handle=0,i,3931767864430147280,9006617364089195156,131072`  
 `igor      131041    1599  1 апр24 ?     00:05:55 gnome-system-monitor`  
@@ -127,6 +130,7 @@ Shown in STIME column. Depending on when exactly process started it can show onl
 To show full time (date + time) of the process it is needed to include lstart (STARTED) column to the output, e.g.
 
 `ps -e -o pid -o args -o lstart`  
+
 `PID COMMAND                                      STARTED`  
 `1 /sbin/init splash           Sat Apr 22 08:57:12 2023`  
 `2 [kthreadd]                  Sat Apr 22 08:57:12 2023`  
@@ -157,6 +161,7 @@ To see all processes running in system we need to use an additional '-f' flag:
 It's more convinient to see entire process tree. It can be done by using '-H' flag:  
 
 `igor@igor-MacBookPro:~$ ps -efH`  
+
 `...`  
 `igor        2011    1206  0 08:57 ?        00:00:04     /usr/libexec/xdg-desktop-portal-gtk`  
 `igor        4342    1206  0 11:22 ?        00:00:25     /usr/libexec/gnome-terminal-server`  
@@ -193,6 +198,7 @@ Somewhere in future we can take another snapshot using similar command:
 ### Comparing results using diff command
 
 `igor@igor-MacBookPro:~$ diff --suppress-common-lines -y ps1 ps2`  
+
 `153 [kworker/4:1H-kblockd]				      |	    153 [kworker/4:1H-events_highpri]`  
     `168 [kworker/u17:0-i915_flip]			      |	    168 [kworker/u17:0+i915_flip]`  
     `212 [kworker/7:1H-kblockd]				      |	    212 [kworker/7:1H-events_highpri]`  
@@ -252,6 +258,7 @@ As we saw previously diff command was simple enough and yet powerful to quicky s
 Ignoring matching pids at the left/right side could be ok but suppose it is not. In this case we can use another solution using awk command:
 
 `igor@igor-MacBookPro:~$ awk 'NR==FNR {file1pids[$1]++;file1lines[$1]=$0;next}; file1pids[$1] == 0 {print ">",$0}; file1pids[$1] != 0 && file1lines[$1]!=$0 {printf("%-40s | %s\n", file1lines[$1], $0); }' ps1 ps2`  
+
     `153 [kworker/4:1H-kblockd]           |     153 [kworker/4:1H-events_highpri]`  
     `168 [kworker/u17:0-i915_flip]        |     168 [kworker/u17:0+i915_flip]`  
     `212 [kworker/7:1H-kblockd]           |     212 [kworker/7:1H-events_highpri]`  
