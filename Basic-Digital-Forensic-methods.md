@@ -203,7 +203,7 @@ The command takes a current list of processes and writes it to the file ps1. For
 Somewhere in future we can take another snapshot using similar command:
 `ps -e -o pid -o args > ps2`  
 
-### Comparing results using diff command
+### Comparing snapshots of processes using diff command
 
 `igor@igor-MacBookPro:~$ diff --suppress-common-lines -y ps1 ps2`  
 
@@ -257,7 +257,7 @@ From the output above we can notice two things:
 - changed details for kworker process (more on it later)
 - some processes were terminated and another ones started instead (kworker, ps, chrome)
 
-### Comparing results using awk command
+### Comparing snapshots of processes using awk command
 
 As we saw previously diff command was simple enough and yet powerful to quicky show differences between two data sets. However it has some drawbacks:
 - command lines were truncated (e.g. for chrome) to fit "output zone"
