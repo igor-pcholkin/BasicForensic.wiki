@@ -189,21 +189,50 @@ Snapshots are taken as easily as execution of the following command:
 The command takes a current list of processes and writes it to the file ps1. For simplicity we are interested only in process id and command line of the process, hence use of the "-o" option with corresponding values.
 Somewhere in future we can take another snapshot using similar command:
 `ps -e -o pid -o args > ps1`  
-Then compare results with a built in "diff" command:  
+
+### Comparing results using diff command
 
 `igor@igor-MacBookPro:~$ diff --suppress-common-lines -y ps1 ps2`  
-    `199 [kworker/6:1H-kblockd]				      |	    199 [kworker/6:1H-events_highpri]`  
-    `265 [kworker/3:1H-kblockd]				      |	    265 [kworker/3:1H-events_highpri]`  
-    `267 [kworker/5:1H-kblockd]				      |	    267 [kworker/5:1H-events_highpri]`  
-    `274 [kworker/2:1H-events_highpri]			      |	    274 [kworker/2:1H-kblockd]`  
-   `3802 [kworker/2:2-mm_percpu_wq]			      |	   3802 [kworker/2:2-events]`  
-  `11541 [kworker/1:0-mm_percpu_wq]			      |	  11541 [kworker/1:0-events]`  
-  `65134 bash						      <`  
-  `65625 man ps						      <`  
-  `65633 pager						      <`  
-  `65801 [kworker/u16:1-events_unbound]			      |	  65801 [kworker/u16:1-writeback]`  
-  `66240 [kworker/0:0-mm_percpu_wq]			      |	  66240 [kworker/0:0-events]`  
-  `66349 ps -e -o pid -o args				      |	  66350 ps -e -o pid -o args`  
+`153 [kworker/4:1H-kblockd]				      |	    153 [kworker/4:1H-events_highpri]`  
+    `168 [kworker/u17:0-i915_flip]			      |	    168 [kworker/u17:0+i915_flip]`  
+    `212 [kworker/7:1H-kblockd]				      |	    212 [kworker/7:1H-events_highpri]`  
+    `264 [kworker/0:1H-kblockd]				      |	    264 [kworker/0:1H-events_highpri]`  
+  `71409 [kworker/4:2-mm_percpu_wq]			      |	  71409 [kworker/4:2-events]`  
+  `71414 [kworker/3:2-events]				      |	  71495 [kworker/7:2-events]`  
+  `71495 [kworker/7:2-mm_percpu_wq]			      <`  
+  `71531 [kworker/6:4-events]				      <`  
+ `127528 [kworker/1:0-events]				      |	 127528 [kworker/1:0-kec_query]`  
+ `129440 [kworker/3:0-events]				      |	 129440 [kworker/3:0-mm_percpu_wq]`  
+ `129446 [kworker/1:1-mm_percpu_wq]			      |	 129505 [kworker/4:1-events]`  
+ `129505 [kworker/4:1-kec_query]				      <`  
+ `130098 [kworker/u16:1-i915]				      <`  
+ `130236 [kworker/5:0-events]				      <`  
+ `130335 [kworker/u16:0-kec]				      <`  
+ `131713 [kworker/0:1-events]				      <`  
+ `131772 /opt/google/chrome/chrome --type=renderer --crashpad- <`  
+ `131827 [kworker/u16:3-ext4-rsv-conversion]		      <`  
+ `131895 [kworker/5:1-events]				      |	 131913 [kworker/3:1-kec_query]`  
+ `131904 [kworker/u16:2]					      |	 132780 [kworker/u16:2-events_power_efficient]`  
+ `131909 [kworker/0:2]					      |	 132795 [kworker/5:2-events]`  
+ `131910 [kworker/6:0]					      |	 132817 [kworker/u16:0-events_unbound]`  
+ `131911 [kworker/1:2]					      |	 132837 [kworker/6:0-events]`  
+ `131913 [kworker/3:1]					      |	 132857 [kworker/u16:3-events_power_efficient]`  
+ `131928 [kworker/5:2-events]				      |	 132902 [kworker/1:1-events]`  
+ `131929 ps -e -o pid -o args				      |	 132905 [kworker/5:0-events]`  
+							      `>	 132923 [kworker/0:3-events]`  
+							      `>	 132952 [kworker/2:1]`  
+							      `>	 132954 [kworker/1:2]`  
+							      `>	 132955 [kworker/7:1]`  
+							      `>	 132993 /opt/google/chrome/chrome --type=renderer --crashpad-`  
+							      `>	 133079 [kworker/5:1-events]`  
+							      `>	 133080 [kworker/6:1]`  
+							      `>	 133081 [kworker/3:2]`  
+							      `>	 133082 [kworker/0:1]`  
+							      `>	 133092 /opt/google/chrome/chrome --type=renderer --crashpad-`  
+							      `>	 133122 /opt/google/chrome/chrome --type=renderer --crashpad-`  
+							      `>	 133131 [kworker/4:0]`  
+							      `>	 133133 ps -e -o pid -o args`  
+ 
 
 The view above shows side-to-side differences between ps1 and ps2 snapshots (at the left and right side respectively).  
 The marker "|" shows how previously running process changed,  
@@ -212,6 +241,65 @@ The marker "|" shows how previously running process changed,
 
 From the output above we can notice two things:
 - Changed details for kworker process (more on it later)
-- Some processes (bash, man, pages were terminated after closing a terminal window)
+- some processes were terminated and another ones started instead (kworker, ps, chrome)
 
+### Comparing results using awk command
 
+As we saw previously diff command was simple enough and yet powerful to quicky show differences between two data sets. However it has some drawbacks:
+- command lines were truncated (e.g. for chrome) to fit "output zone"
+- the lines at the left and right didn't match by process id, instead entire lines from the left and right side were compared. E.g. there is a process with pid 129505 in both left and right but it shown in different lines in each side
+
+Ignoring matching pids at the left/right side could be ok but suppose it is not. In this case we can use another solution using awk command:
+
+`igor@igor-MacBookPro:~$ awk 'NR==FNR {file1pids[$1]++;file1lines[$1]=$0;next}; file1pids[$1] == 0 {print ">",$0}; file1pids[$1] != 0 && file1lines[$1]!=$0 {printf("%-40s | %s\n", file1lines[$1], $0); }' ps1 ps2`  
+    `153 [kworker/4:1H-kblockd]           |     153 [kworker/4:1H-events_highpri]`  
+    `168 [kworker/u17:0-i915_flip]        |     168 [kworker/u17:0+i915_flip]`  
+    `212 [kworker/7:1H-kblockd]           |     212 [kworker/7:1H-events_highpri]`  
+    `264 [kworker/0:1H-kblockd]           |     264 [kworker/0:1H-events_highpri]`  
+  `71409 [kworker/4:2-mm_percpu_wq]       |   71409 [kworker/4:2-events]`  
+  `71495 [kworker/7:2-mm_percpu_wq]       |   71495 [kworker/7:2-events]`  
+ `127528 [kworker/1:0-events]             |  127528 [kworker/1:0-kec_query]`  
+ `129440 [kworker/3:0-events]             |  129440 [kworker/3:0-mm_percpu_wq]`  
+ `129505 [kworker/4:1-kec_query]          |  129505 [kworker/4:1-events]`  
+ `131913 [kworker/3:1]                    |  131913 [kworker/3:1-kec_query]`  
+`>  132780 [kworker/u16:2-events_power_efficient]`  
+`>  132795 [kworker/5:2-events]`  
+`>  132817 [kworker/u16:0-events_unbound]`  
+`>  132837 [kworker/6:0-events]`  
+`>  132857 [kworker/u16:3-events_power_efficient]`  
+`>  132902 [kworker/1:1-events]`  
+`>  132905 [kworker/5:0-events]`  
+`>  132923 [kworker/0:3-events]`  
+`>  132952 [kworker/2:1]`  
+`>  132954 [kworker/1:2]`  
+`>  132955 [kworker/7:1]`  
+`>  132993 /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=1948 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --lang=ru --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=410 --time-ticks-at-unix-epoch=-1682143028217630 --launch-time-ticks=118541700041 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=0,i,3931767864430147280,9006617364089195156,131072`  
+`>  133079 [kworker/5:1-events]`  
+`>  133080 [kworker/6:1]`  
+`>  133081 [kworker/3:2]`  
+`>  133082 [kworker/0:1]`  
+`>  133092 /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=1948 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --lang=ru --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=417 --time-ticks-at-unix-epoch=-1682143028217630 --launch-time-ticks=118618944415 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=0,i,3931767864430147280,9006617364089195156,131072`  
+`>  133122 /opt/google/chrome/chrome --type=renderer --crashpad-handler-pid=1948 --enable-crash-reporter=, --change-stack-guard-on-fork=enable --lang=ru --num-raster-threads=4 --enable-main-frame-before-activation --renderer-client-id=419 --time-ticks-at-unix-epoch=-1682143028217630 --launch-time-ticks=118671312826 --shared-files=v8_context_snapshot_data:100 --field-trial-handle=0,i,3931767864430147280,9006617364089195156,131072`  
+`>  133131 [kworker/4:0]`  
+`>  133133 ps -e -o pid -o args`  
+
+This little program shows differences in a similar format as diff did previously (using "|" and ">"). However now details of the process 129505 are shown in the same line which is useful if we are interested in how a specific process changed with time. 
+Let's break down the program into parts to see how it works.
+Basically it contains from three rules:  
+
+1. `NR==FNR {file1pids[$1]++;file1lines[$1]=$0;next}`  
+2. `file1pids[$1] == 0 {print ">",$0}`  
+3. `file1pids[$1] != 0 && file1lines[$1]!=$0 {printf("%-40s | %s\n", file1lines[$1], $0); }`  
+
+Each rule consists of pattern (filtering logic) and action which executes when given filter evaluates to true. 
+The rules are executed in sequence and each rule processes text lines from both files ps1 and ps2 one by one. First each rule processes all lines of the file ps1 then all lines of the file ps2. 
+However in given program filtering conditions and actions within rules ensure that only single rule is executed on each line.
+
+Action in the first rule executes only for the first file. A meaning of built-in awk variables NR and FNR is the following:
+NR - number of processed lines so far (in both files)
+FNR - number of processed lines so far
+A difference between NR and FNR is that when the second file (ps2) starts to be processed the counter FNR resets to 0 while value of NR doesn't. The condition NR==FNR evaluates to true only for the first file as starting from the second file FNR will be less than NR. So the action in the first rule will execute only for the 1st file ps1. It "remembers" process with given process id where process id is taken from the 1st column ($1). For that it uses hashtable `file1pids` to incement counter corresponding to given process id. It also stores entire line ($0) inside another hashtable `file1lines`. Other 2 rules should be executed only processing the 2nd file so the final statement of the 1st action (next) allows to skip other 2 rules and go on processing the next line in file ps1.
+
+The second rule applies only for the 2nd file (as already said) but it executes only when a line with the same pid was not encountered before (in 1st file: `file1pids[$1] == $0`). When this condition is true we print current line (`$0`) of the 2nd file as a description of new process stored in snaphot ps2 (`{print ">",$0}`).
+
+The third rule applies only when 2 previous rules were not applied. The filtering condition here is "the same pid is encountered in second file as was previously seen in 1st file (`file1pids[$1] != 0`) however command lines don't match (`file1lines[$1]!=$0`). In this case we print the matching lines from both left (`file1lines[$1]`) and right side (`$0`) into terminal. The action shows that in awk it is possible to use the same printf function with format specifiers as in C language.
