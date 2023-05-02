@@ -333,8 +333,8 @@ The second rule applies only for the 2nd file (as already said) but it executes 
 
 The third rule applies only when 2 previous rules were not applied. The filtering condition here is "the same pid is encountered in second file as was previously seen in 1st file (`file1pids[$1] != 0`) however command lines don't match (`file1lines[$1]!=$0`). In this case we print the matching lines from both left (`file1lines[$1]`) and right side (`$0`) into terminal. The action shows that in awk it is possible to use the same printf function with format specifiers as in C language.
 
-## Chapter 3. Environment Variables
+# Chapter 3. Environment Variables
 
-### Tracking changes in environment variables
+## Tracking changes in environment variables
 
 TODO
