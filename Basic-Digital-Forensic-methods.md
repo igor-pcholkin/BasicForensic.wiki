@@ -101,7 +101,7 @@ If we start another terminal application and run the same `ps` command the outpu
 
 In the new output we can see that terminal name changed to pts/1 and also ids of processes which started within the terminal.
 ps/1 is a new virtual software terminal.
-It is possible also to run processes under hardware emulated terminals which can be started or switched to using keyboard combinations Alt+Ctrl+Fn , where n is between 1 and 7. Hardware emulated terminals are used in UNIX environments which either don't support graphical UI or have temporary problems with it. For applications running inside such terminals value of TTY column will be tty1, tty2 etc.
+It is possible also to run processes under virtual hardware terminals which can be started or switched to using keyboard combinations Alt+Ctrl+Fn , where n is between 1 and 7. Such terminals are used in UNIX environments which either don't support graphical UI or have temporary problems with it. For applications running inside such terminals value of TTY column will be tty1, tty2 etc.
 
 #### Cumulated CPU time
 
