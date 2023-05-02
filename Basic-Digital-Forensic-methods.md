@@ -88,7 +88,11 @@ Historical note:
 Later teletypes themselves evolved so that printers were replaced by hardware monitors and electronics to emulate real teletypes so also changed their name becoming hardware "terminal emulators". 
 Nowadays TTY is a synonym of terminal - any text based device (both hardware or software emulator) intended to receive character data from and send characters to external or internal (computer) systems.`
 
+In ps output it is possible to see "pts" and "tty" as values of the TTY column.
+
 `pts stands for "pseudo terminal slave" or just pseudo terminal - virtual software terminal which doesn't have associated hardware device but instead has associated application used to execute shell commands. Despite being a software based terminal it still has associated file located in /dev/pts folder. In the example above the associated file is /dev/pts/1. The tty command can be used to display name of virtual terminal which hosts shell in which the tty command is executed.`
+
+'tty' terminals are virtual hardware terminals. They are used in UNIX environments which either don't support graphical UI or have temporary problems with it. For applications running inside such terminals value of TTY column will be tty1, tty2 etc. Like 'pts' terminals they are not associated with dedicated hardware devices however a difference between tty and pts is that tty terminals are more closely connected to physical devices, while pts are connected via some server process like telnetd, xorg or gnome terminal server. 
 
 #### Another terminal
 
@@ -100,8 +104,8 @@ If we start another terminal application and run the same `ps` command the outpu
    `4448 pts/1    00:00:00 ps` 
 
 In the new output we can see that terminal name changed to pts/1 and also ids of processes which started within the terminal.
-ps/1 is a new virtual software terminal.
-It is possible also to run processes under virtual hardware terminals which can be started or switched to using keyboard combinations Alt+Ctrl+Fn , where n is between 1 and 7. Such terminals are used in UNIX environments which either don't support graphical UI or have temporary problems with it. For applications running inside such terminals value of TTY column will be tty1, tty2 etc.
+pts/1 is a new virtual software terminal.
+It is possible also to run processes under virtual hardware terminals which can be started or switched to using keyboard combinations Alt+Ctrl+Fn , where n is between 1 and 7. 
 
 #### Cumulated CPU time
 
