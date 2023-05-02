@@ -92,7 +92,7 @@ If we open another terminal and run the same command the output will look simila
 
 In the new output we can see that terminal name changed to pts/1 and also ids of processes which started within the terminal.
 
-`TTY stands for "teletypewriter" - in early days of computing a hardware device used by human to communication with remote computer. Initially it was called "teleprinter" and consisted of keyboard and printer: operator used keyboard to send text characters to remote computer, data received back were printed on a paper. Later they were mostly replaced by hardware terminals consisting of keyboard and monitor. Now it is any text based device (both hardware or software emulator) intended to receive character data from/to external computer systems.`
+`TTY stands for "teletypewriter" - in early days of computing a hardware device used by human to communication with remote computer. Initially it was called "teleprinter" and consisted of keyboard and printer: operator used keyboard to send text characters to remote computer, data received back were printed on a paper. Later they were mostly replaced by hardware terminals consisting of keyboard and monitor. Now it is any text based device (both hardware or software emulator) intended to receive character data from and send characters to external computer systems.`
 
 `pts stands for "pseudoterminal" or virtual terminal, it has associated file located in /dev/pts folder. In the example above the associated file is /dev/pts/1. The tty command can be used to display name of virtual terminal which hosts shell in which the tty command is executed.`   
 
