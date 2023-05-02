@@ -196,7 +196,6 @@ How process ids are assigned?
 What processes are started at startup?
 What processes are started for a current user?
 What is description of each process?
-What is terminal?
 Why there is ? as terminal?
 Why xorg is shown in a separate terminal?
 
