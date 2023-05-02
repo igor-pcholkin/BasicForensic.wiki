@@ -3,9 +3,10 @@
 ## Chapter 0. Quick overview of tools
 ## Chapter 1. Processes
 ## Chapter 2. System Files
-## Chapter 3. Application Files
-## Chapter 4. Disks
-## Chapter 5. Network connections
+## Chapter 3. Environment Variables
+## Chapter 4. Application Files
+## Chapter 5. Disks
+## Chapter 6. Network connections
 
 # Chapter 0. Quick overview of tools
 
@@ -321,3 +322,9 @@ A difference between NR and FNR is that when the second file (ps2) starts to be 
 The second rule applies only for the 2nd file (as already said) but it executes only when a line with the same pid was not encountered before (in 1st file: `file1pids[$1] == $0`). When this condition is true we print current line (`$0`) of the 2nd file as a description of new process stored in snaphot ps2 (`{print ">",$0}`).
 
 The third rule applies only when 2 previous rules were not applied. The filtering condition here is "the same pid is encountered in second file as was previously seen in 1st file (`file1pids[$1] != 0`) however command lines don't match (`file1lines[$1]!=$0`). In this case we print the matching lines from both left (`file1lines[$1]`) and right side (`$0`) into terminal. The action shows that in awk it is possible to use the same printf function with format specifiers as in C language.
+
+## Chapter 3. Environment Variables
+
+### Tracking changes in environment variables
+
+TODO
