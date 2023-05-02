@@ -88,7 +88,7 @@ Historical note:
 Later teletypes themselves evolved so that printers were replaced by hardware monitors and electronics to emulate real teletypes so also changed their name becoming hardware "terminal emulators". 
 Nowadays TTY is a synonym of terminal - any text based device (both hardware or software emulator) intended to receive character data from and send characters to external or internal (computer) systems.`
 
-`pts stands for "pseudoterminal" - virtual software terminal which doesn't have associated hardware device but instead has associated application used to execute shell commands. Despite being a software based terminal it still has associated file located in /dev/pts folder. In the example above the associated file is /dev/pts/1. The tty command can be used to display name of virtual terminal which hosts shell in which the tty command is executed.`   
+`pts stands for "pseudo terminal slave" or just pseudo termninal - virtual software terminal which doesn't have associated hardware device but instead has associated application used to execute shell commands. Despite being a software based terminal it still has associated file located in /dev/pts folder. In the example above the associated file is /dev/pts/1. The tty command can be used to display name of virtual terminal which hosts shell in which the tty command is executed.`   
 
 #### Another terminal
 
