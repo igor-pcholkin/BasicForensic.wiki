@@ -98,9 +98,10 @@ They are virtual software terminals which either can be created and accessed eit
 Both 'pts' and 'tty' type terminals are not associated with dedicated hardware devices however still have associated files attached to them e.g. /dev/pts/1 or /dev/tty1.
 
 A `tty` command can be used to display name of virtual terminal which hosts shell in which the tty command is executed:
-`igor@igor-MacBookPro:~$ tty
-/dev/pts/1
-`
+
+`igor@igor-MacBookPro:~$ tty`  
+`/dev/pts/1`
+
 
 #### Another terminal
 
