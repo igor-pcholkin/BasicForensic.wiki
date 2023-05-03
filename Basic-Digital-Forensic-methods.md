@@ -90,7 +90,7 @@ Nowadays TTY is a synonym of terminal - any text based device (both hardware or 
 
 In ps output it is possible to see "tty" and "pts" as values of the TTY column.
 
-'tty' are virtual hardware terminals which emulate terminals directly attached to a computer. On Linux there are usually 6 text mode terminals used for administrative purposes in environments which either don't support graphical UI or have temporary problems with it. On environments which do support graphics UI there is additional graphics based terminal running X server. For applications running "inside" tty terminals value of TTY column will be tty1, tty2 etc. 
+'tty' are virtual hardware terminals which emulate terminals directly attached to a computer. On Linux there are usually 6 text mode terminals used for administrative purposes in environments which either don't support graphical UI or have temporary problems with it. On environments which do support graphics UI there is additional graphics based terminal running X server (e.g xorg). For applications running "inside" tty terminals value of TTY column will be tty1, tty2 etc. 
 
 'pts' stands for "pseudo terminal slave" or just pseudo terminals. 
 They are virtual software terminals which either can be created and accessed either locally or remotely. They are accessed locally when  user opens a graphical terminal application to run shell commands locally. Unlike TTYs, which are typically reserved for system administration tasks and are not shared among multiple users, PTSs can be also accessed remotely and by multiple users simultaneously, making them useful for tasks such as remote login sessions. 
