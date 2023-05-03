@@ -85,14 +85,22 @@ TTY column shows a name of terminal which started the process (pts/0).
 
 Historical note:
 `TTY literally stands for teletypewriter - a specific hardware device (also called teleprinter or teletype) which consisted of keyboard and printer: operator used keyboard to send text characters to remote device, data received back were printed on a paper. A primary application for such devices was telegraphy: a remote system usually was just another teleprinter so basically two human operators talked each to other both using teleprinters. Later a primary application of such devices changed from telegraphy to computing so instead of connecting teletype to another teletype it became more common to connect teletype to a remote computer. Before personal computers became mainstream it was common that a single computer was shared simultanously by multiple operators connected to it by physical teletypes.
-Later teletypes themselves evolved so that printers were replaced by hardware monitors and electronics to emulate real teletypes so also changed their name becoming hardware "terminal emulators". 
-Nowadays TTY is a synonym of terminal - any text based device (both hardware or software emulator) intended to receive character data from and send characters to external or internal (computer) systems.`
+Later teletypes themselves evolved so that printers were replaced by hardware monitors and electronics to emulate real teletypes so also changed their name becoming hardware "terminal emulators".
+Nowadays TTY is a synonym of terminal - any text based device (both hardware or software emulator) intended to receive character data from and send characters to external or internal (mostly computing) systems.`
 
-In ps output it is possible to see "pts" and "tty" as values of the TTY column.
+In ps output it is possible to see "tty" and "pts" as values of the TTY column.
 
-`pts stands for "pseudo terminal slave" or just pseudo terminal - virtual software terminal which doesn't have associated hardware device but instead has associated application used to execute shell commands. Despite being a software based terminal it still has associated file located in /dev/pts folder. In the example above the associated file is /dev/pts/1. The tty command can be used to display name of virtual terminal which hosts shell in which the tty command is executed.`
+'tty' are virtual hardware terminals which emulate terminals directly attached to a computer. On Linux there are usually 6 text mode terminals used for administrative purposes in environments which either don't support graphical UI or have temporary problems with it. On environments which support graphics UI there is additional graphics based terminal running X server. For applications running "inside" tty terminals value of TTY column will be tty1, tty2 etc. 
 
-`'tty' terminals are virtual hardware terminals. They are used in UNIX environments which either don't support graphical UI or have temporary problems with it. For applications running inside such terminals value of TTY column will be tty1, tty2 etc. Like 'pts' terminals they are not associated with dedicated hardware devices however a difference between tty and pts is that tty terminals are more closely connected to physical devices, while pts are connected via some server process like telnetd, xorg or gnome terminal server.`
+'pts' stands for "pseudo terminal slave" or just pseudo terminals. 
+They are virtual software terminals which either can be created and accessed either locally or remotely. They are accessed locally when  user opens a graphical terminal application to run shell commands locally. Unlike TTYs, which are typically reserved for system administration tasks and are not shared among multiple users, PTSs can be also accessed remotely and by multiple users simultaneously, making them useful for tasks such as remote login sessions. 
+
+Both 'pts' and 'tty' type terminals are not associated with dedicated hardware devices however still have associated files attached to them e.g. /dev/pts/1 or /dev/tty1.
+
+A `tty` command can be used to display name of virtual terminal which hosts shell in which the tty command is executed:
+`igor@igor-MacBookPro:~$ tty
+/dev/pts/1
+`
 
 #### Another terminal
 
