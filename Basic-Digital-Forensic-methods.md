@@ -103,9 +103,9 @@ A `tty` command can be used to display name of virtual terminal which hosts shel
 `/dev/pts/1`
 
 
-#### Another terminal
+#### Opening another terminal
 
-If we start another terminal application and run the same `ps` command the output will look similar but different as each terminal will create separate set of processes:
+If we start another terminal application and run the same `ps` command the output will look similar as `ps` command executed previosly but different as each terminal will create separate set of processes:
 
 `igor@igor-MacBookPro:~$ ps`  
     `PID TTY          TIME CMD`  
