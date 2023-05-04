@@ -116,12 +116,12 @@ A `tty` command can be used to display name of virtual terminal which hosts shel
 `igor@igor-MacBookPro:~$ tty`  
 `/dev/pts/1`
 
-Reference of other possible common values which can be seen in TTY columnL:
+Reference of other possible common values which can be seen in TTY column:  
 
-"?" - the process does not have a controlling terminal
-"ttyS" - the process is running on a serial port
-"ttyUSB" - the process is running on a USB serial device
-"ttyACM" - the process is running on an ACM (Abstract Control Model) device, which is used for USB modem emulation
+"?" - the process does not have a controlling terminal  
+"ttyS" - the process is running on a serial port  
+"ttyUSB" - the process is running on a USB serial device  
+"ttyACM" - the process is running on an ACM (Abstract Control Model) device, which is used for USB modem emulation  
 
 #### Opening another terminal
 
@@ -188,9 +188,6 @@ To show full time (date + time) of the process it is needed to include lstart (S
 `2 [kthreadd]                  Sat Apr 22 08:57:12 2023`  
 `3 [rcu_gp]                    Sat Apr 22 08:57:12 2023`  
 
-
-
-
 #### Seeing all processes in a system
 
 To see all processes running in system we need to use an additional '-e' flag:
@@ -235,8 +232,6 @@ What are other useful flags of 'ps' command?
 How process ids are assigned? 
 What processes are started at startup?
 What processes are started for a current user?
-What is description of each process?
-Why there is ? as terminal?
 Why xorg is shown in a separate terminal?
 
 ## Monitoring changes in a list of running processes
