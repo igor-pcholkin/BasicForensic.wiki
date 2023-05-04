@@ -116,6 +116,12 @@ A `tty` command can be used to display name of virtual terminal which hosts shel
 `igor@igor-MacBookPro:~$ tty`  
 `/dev/pts/1`
 
+Reference of other possible common values which can be seen in TTY columnL:
+
+"?" - the process does not have a controlling terminal
+"ttyS" - the process is running on a serial port
+"ttyUSB" - the process is running on a USB serial device
+"ttyACM" - the process is running on an ACM (Abstract Control Model) device, which is used for USB modem emulation
 
 #### Opening another terminal
 
