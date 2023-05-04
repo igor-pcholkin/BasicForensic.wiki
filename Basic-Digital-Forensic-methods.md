@@ -389,6 +389,8 @@ In addition to managing multiple instances of GNOME Terminal, gnome-terminal-ser
 
 # Chapter 4. Environment Variables
 
+TERM - determines capabilities of currently running terminal emulator, e.g. gnome-terminal. Applications running under terminal use the value to determine which escape sequences can be passed to terminal emulator to display their output. Typical value on Linux based terminal with graphical support is `xterm-256color`.
+
 ## Tracking changes in environment variables
 
 TODO
