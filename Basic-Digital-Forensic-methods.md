@@ -342,7 +342,7 @@ Ignoring matching pids at the left/right side could be ok but suppose it is not.
 
 This little program shows differences in a similar format as diff did previously (using "|" and ">"). However now details of the process 129505 are shown in the same line which is useful if we are interested in how a specific process changed with time. 
 Let's break down the program into parts to see how it works.
-Basically it contains from three rules:  
+Basically it consists of three rules:  
 
 1. `NR==FNR {file1pids[$1]++;file1lines[$1]=$0;next}`  
 2. `file1pids[$1] == 0 {print ">",$0}`  
