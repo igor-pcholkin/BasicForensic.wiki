@@ -1,5 +1,6 @@
 # Table of Contents
 
+## Introduction
 ## Chapter 0. Quick overview of tools
 ## Chapter 1. Overview of Processes
 ## Chapter 2. Description of common processes
@@ -8,6 +9,16 @@
 ## Chapter 5. Application Files
 ## Chapter 6. Disks
 ## Chapter 7. Network connections
+
+# Introduction
+
+In today's digital age, computers have become an integral part of our lives. We use them for work, communication, entertainment, and much more. With the increasing amount of sensitive information stored on our computers, it has become crucial to ensure that our computers are secure. One way to achieve this is by having a basic understanding of the internals of how computers work.
+
+Knowing how computers work internally can help us identify vulnerabilities and potential security threats. By understanding the different layers of the computer system, such as the hardware, operating system, and software, we can better protect ourselves against malicious attacks and data breaches.
+
+In this book, we will explore the importance of knowing the internals of working of computer to ensure its security. We will delve into the different components that make up a computer and the security risks associated with each of them. We will also discuss best practices and strategies for securing your computer and data.
+
+Whether you're a beginner or an experienced computer user, this book will provide you with the necessary knowledge and skills to ensure your computer is secure. So, join us on this journey to explore the intricacies of local computer security!
 
 # Chapter 0. Quick overview of tools
 
