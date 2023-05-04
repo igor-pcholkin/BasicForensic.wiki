@@ -16,7 +16,7 @@ In today's digital age, computers have become an integral part of our lives. We 
 
 Knowing how computers work internally can help us identify vulnerabilities and potential security threats. By understanding the different layers of the computer system, such as the hardware, operating system, and software, we can better protect ourselves against malicious attacks and data breaches.
 
-A primary focus of this book is system software running on our desktop computers and data associated with it. We will explore different components of it: processes, files, disks, kernel, network - all the main components which allow for operating system to operate. Good understanding of internals of these components and how they operate together is important for overall security of our computer.
+A primary focus of this book is system software running on our desktop computers and data associated with it. We will explore different components of it: processes, files, disks, kernel, network - all the main components which allow for operating system to operate. Good understanding of internals of these components and how they operate together is important for overall security of our computer. We will focus on internals of two main oeprating systems used on desktop computers: Windows and Linux. Information related to Linux mostly will apply to Mac OS as well.
 
 Whether you're a beginner or an experienced computer user, this book will provide you with the necessary knowledge and skills to ensure your computer is secure. So, join us on this journey to explore the intricacies of local computer security!
 
