@@ -361,6 +361,14 @@ The second rule applies only for the 2nd file (as already said) but it executes 
 
 The third rule applies only when 2 previous rules were not applied. The filtering condition here is "the same pid is encountered in second file as was previously seen in 1st file (`file1pids[$1] != 0`) however command lines don't match (`file1lines[$1]!=$0`). In this case we print the matching lines from both left (`file1lines[$1]`) and right side (`$0`) into terminal. The action shows that in awk it is possible to use the same printf function with format specifiers as in C language.
 
+Since the command line to execute entire awk command is long I recommnd placing it into a separate script, e.g. awkdiff with the following (slightly modified) contents:
+
+awkdiff:
+
+`awk 'NR==FNR {file1pids[$1]++;file1lines[$1]=$0;next}; file1pids[$1] == 0 {print ">",$0}; file1pids[$1] != 0 && file1lines[$1]!=$0 {printf("%-40s | %s\n", file1lines[$1], $0); }' "$1" "$2"` 
+
+Note that in the above script the last two $1 and $2 are included into double quotes in order to distiguish from those ones used inside awk "script" to access input line fields.
+
 # Chapter 2. Description of common processes
 
 ## Linux
