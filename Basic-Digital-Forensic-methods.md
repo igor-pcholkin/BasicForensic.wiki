@@ -12,11 +12,11 @@
 
 # Introduction
 
-In today's digital age, computers have become an integral part of our lives. We use them for work, communication, entertainment, and much more. With the increasing amount of sensitive information stored on our computers, it has become crucial to ensure that our computers are secure. One way to achieve this is by having a basic understanding of the internals of how computers work.
+In today's digital age, computers have become an integral part of our lives. We use them for work, communication, entertainment, and much more. With the increasing amount of sensitive information stored on our computers, it has become crucial to ensure that our computers are secure. One way to achieve this is by having a proper understanding of the internals of how computers work.
 
 Knowing how computers work internally can help us identify vulnerabilities and potential security threats. By understanding the different layers of the computer system, such as the hardware, operating system, and software, we can better protect ourselves against malicious attacks and data breaches.
 
-In this book, we will explore the importance of knowing the internals of working of computer to ensure its security. We will delve into the different components that make up a computer and the security risks associated with each of them. We will also discuss best practices and strategies for securing your computer and data.
+A primary focus of this book is system software running on our desktop computers and data associated with it. We will explore different components of it: processes, files, disks, kernel, network - all the main components which allow for operating system to operate. Good understanding of internals of these components and how they operate together is important for overall security of our computer.
 
 Whether you're a beginner or an experienced computer user, this book will provide you with the necessary knowledge and skills to ensure your computer is secure. So, join us on this journey to explore the intricacies of local computer security!
 
