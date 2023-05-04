@@ -58,6 +58,8 @@ TODO
 
 # Chapter 1. Overview of Processes
 
+In order to ensure the security of your computer, it is important to have a clear understanding of the processes that are running on it at any given time. The list of currently running processes can provide crucial insights into the activities of your computer and can help you identify any malicious software that might be running.
+
 ## Getting information about running processes
 
 ### Linux 
