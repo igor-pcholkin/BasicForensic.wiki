@@ -1,12 +1,13 @@
 # Table of Contents
 
 ## Chapter 0. Quick overview of tools
-## Chapter 1. Processes
-## Chapter 2. System Files
-## Chapter 3. Environment Variables
-## Chapter 4. Application Files
-## Chapter 5. Disks
-## Chapter 6. Network connections
+## Chapter 1. Overview of Processes
+## Chapter 2. Description of common processes
+## Chapter 3. System Files
+## Chapter 4. Environment Variables
+## Chapter 5. Application Files
+## Chapter 6. Disks
+## Chapter 7. Network connections
 
 # Chapter 0. Quick overview of tools
 
@@ -44,7 +45,7 @@ Comprehensive description of awk is out of scope for this book, for more informa
 ## Diff
 TODO
 
-# Chapter 1. Processes
+# Chapter 1. Overview of Processes
 
 ## Getting information about running processes
 
@@ -346,7 +347,33 @@ The second rule applies only for the 2nd file (as already said) but it executes 
 
 The third rule applies only when 2 previous rules were not applied. The filtering condition here is "the same pid is encountered in second file as was previously seen in 1st file (`file1pids[$1] != 0`) however command lines don't match (`file1lines[$1]!=$0`). In this case we print the matching lines from both left (`file1lines[$1]`) and right side (`$0`) into terminal. The action shows that in awk it is possible to use the same printf function with format specifiers as in C language.
 
-# Chapter 3. Environment Variables
+# Chapter 2. Description of common processes
+
+## Linux
+
+### gnome-terminal-server
+
+`/usr/libexec/gnome-terminal-server` is a component of gnome terminal
+
+GNOME Terminal is a terminal emulation application for the GNOME desktop environment. It allows users to interact with their computer through a command-line interface, executing text-based commands and programs.
+
+When you open GNOME Terminal, it starts a shell session. By default, GNOME Terminal uses the bash shell, but it can be configured to use other shells as well. Also it supports remote user sessions.
+
+GNOME Terminal also supports multiple tabs and windows, allowing users to open and manage multiple shell sessions at the same time. It also provides a range of customization options, such as the ability to change the font and color scheme, configure keyboard shortcuts, and set the terminal's behavior.
+
+Under the hood, GNOME Terminal uses the VTE (Virtual Terminal Emulator) library to emulate a terminal. VTE provides an API for creating and managing terminal windows, and it handles the low-level tasks of processing input and output to and from the shell.
+
+GNOME Terminal is just one of many terminal emulators available on Linux and other Unix-like operating systems. Other popular terminal emulators include Konsole, Xterm, and Terminator, each with their own set of features and capabilities.
+
+gnome-terminal-server is a component of GNOME Terminal that provides a server process for managing multiple instances of the terminal emulator. This server process runs in the background and handles the creation and management of individual terminal windows and tabs.
+
+When you launch GNOME Terminal, it first checks to see if the gnome-terminal-server process is running. If it is not running, it starts it up, and then communicates with it to create a new terminal window or tab as requested by the user.
+
+The primary purpose of the gnome-terminal-server process is to optimize the performance of GNOME Terminal. By running a single server process in the background, GNOME Terminal can more efficiently manage the creation and deletion of multiple terminal windows and tabs, reducing the overall system resource usage.
+
+In addition to managing multiple instances of GNOME Terminal, gnome-terminal-server also provides a D-Bus interface, which allows other applications to interact with GNOME Terminal programmatically. This interface can be used to create new terminal windows, tabs, and profiles, as well as to set various terminal settings such as the font and color scheme.
+
+# Chapter 4. Environment Variables
 
 ## Tracking changes in environment variables
 
