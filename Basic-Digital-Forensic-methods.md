@@ -402,6 +402,8 @@ TODO
 
 ### kworker
 
+kworker is the most common entry in output of the `ps` command. In short, these processes perform kernel tasks.
+
 The Linux kernel itself is not a process that runs in the same way as regular user-space processes. Instead, it is loaded into memory during system startup and runs in privileged mode as a part of the operating system's kernel space.
 
 Kernel space is a part of the computer's memory that is reserved for the kernel and its modules, drivers, and other system resources. It is separate from user space, which is where user applications and processes run.
@@ -427,6 +429,17 @@ The kworker thread responsible for handling the I/O operation will then perform 
 
 - Clean up: The kworker thread will clean up any data structures or resources associated with the I/O operation and return to its idle state, ready to handle the next request.
 
+The CMD column in the output of the ps command shows the name of the command that started the process. However, for kernel threads such as kworker, there is no single command that starts the process, so the CMD column displays a default value based on the name of the thread.
+
+In the case of kworker, the CMD column will display a value such as [kworker/0:0] or [kworker/u32:3]. 
+
+For example, the entry kworker/2:1H-events_highpri in the ps command output refers to a specific instance of a kworker process. Here is a breakdown of the different components in this entry:
+
+kworker: This is the prefix that indicates that the process is a kworker thread.
+
+/2:1: This is the CPU affinity of the kworker thread. In this case, 2 indicates that the thread is bound to CPU core 2, and 1 indicates the thread ID.
+
+H-events_highpri: This is the name of the workqueue associated with the kworker thread. The H prefix indicates that this is a high-priority workqueue, and `events` is the name of the workqueue.
 
 # Chapter 3. Overview of kernel
 
