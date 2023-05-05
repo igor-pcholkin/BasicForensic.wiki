@@ -402,7 +402,7 @@ TODO
 
 ### kworker
 
-kworker is the most common entry in output of the `ps` command. In short, these processes perform kernel tasks.
+kworker is the most common entry in output of the `ps` command. This entry shows description of a process running as a kernel thread performing a kernel-specific task.
 
 The Linux kernel itself is not a process that runs in the same way as regular user-space processes. Instead, it is loaded into memory during system startup and runs in privileged mode as a part of the operating system's kernel space.
 
@@ -412,7 +412,9 @@ When the kernel is loaded into memory, it sets up its data structures, initializ
 
 When a user-space process needs to access system resources or perform privileged operations, it makes a system call to the kernel. The kernel then performs the requested operation on behalf of the user process and returns the result back to the user process.
 
-The main purpose of kworker threads is to improve the overall performance and responsiveness of the system by offloading certain tasks from the CPU and executing them asynchronously. This helps to free up the CPU and allow it to focus on other tasks, thereby reducing the likelihood of system hangs, crashes, or other performance issues.
+The main purpose of kworker processes (threads) is to improve the overall performance and responsiveness of the system by offloading certain tasks from the CPU and executing them asynchronously. This helps to free up the CPU and allow it to focus on other tasks, thereby reducing the likelihood of system hangs, crashes, or other performance issues.
+
+The kworker process is often referred to as a "thread" because it is implemented as a kernel thread in Linux. In computing, a thread is a lightweight process that can run concurrently with other threads within the same process.
 
 Some examples of tasks that may be handled by kworker threads include disk I/O operations, network I/O, interrupt handling, and deferred work such as timers or events. By offloading these tasks to kworker threads, the CPU can continue to perform other operations without being interrupted or slowed down by these background tasks.
 
@@ -429,17 +431,20 @@ The kworker thread responsible for handling the I/O operation will then perform 
 
 - Clean up: The kworker thread will clean up any data structures or resources associated with the I/O operation and return to its idle state, ready to handle the next request.
 
-The CMD column in the output of the ps command shows the name of the command that started the process. However, for kernel threads such as kworker, there is no single command that starts the process, so the CMD column displays a default value based on the name of the thread.
+The CMD column in the output of the ps command shows the name of the command that started the process. However, for kernel threads such as kworker, there is no single command that starts the process, so the CMD column displays a process description value instead of real command line.
 
 In the case of kworker, the CMD column will display a value such as [kworker/0:0] or [kworker/u32:3]. 
 
-For example, the entry kworker/2:1H-events_highpri in the ps command output refers to a specific instance of a kworker process. Here is a breakdown of the different components in this entry:
+For example, the entry kworker/2:1H-events_highpri in the ps command output refers to a specific instance of a kworker process. 
 
-kworker: This is the prefix that indicates that the process is a kworker thread.
+/2:1: In this case, 2 indicates that the thread is bound to CPU core 2, and 1 indicates the thread ID.
+For workers without CPU affinity the "u" prefix indicates thead pool id instead of cpu core. 
 
-/2:1: This is the CPU affinity of the kworker thread. In this case, 2 indicates that the thread is bound to CPU core 2, and 1 indicates the thread ID.
+H-events_highpri: This is the name of the workqueue associated with the kworker thread. The "H" prefix indicates that nice value of the pool from which thread (process) was selected is negative.
 
-H-events_highpri: This is the name of the workqueue associated with the kworker thread. The H prefix indicates that this is a high-priority workqueue, and `events` is the name of the workqueue.
+A workqueue is essentially a list of work items that need to be processed, and each work item represents a task that needs to be executed by the kworker thread.
+
+When a new task is added to a workqueue, the kernel scheduler assigns the task to an available kworker thread that is associated with that workqueue. The kworker thread will then pick up the next task in the workqueue and execute it. Once the task is complete, the kworker thread will go back to the workqueue and pick up the next task in the queue, repeating the process until all tasks in the queue have been completed.
 
 # Chapter 3. Overview of kernel
 
