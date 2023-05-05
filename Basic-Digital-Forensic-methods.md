@@ -4,11 +4,12 @@
 ## Chapter 0. Quick overview of tools
 ## Chapter 1. Overview of Processes
 ## Chapter 2. Description of common processes
-## Chapter 3. System Files
-## Chapter 4. Environment Variables
-## Chapter 5. Application Files
-## Chapter 6. Disks
-## Chapter 7. Network connections
+## Chapter 3. Overview of kernel
+## Chapter 4. System Files
+## Chapter 5. Environment Variables
+## Chapter 6. Application Files
+## Chapter 7. Disks
+## Chapter 8. Network connections
 
 # Introduction
 
@@ -395,7 +396,38 @@ The primary purpose of the gnome-terminal-server process is to optimize the perf
 
 In addition to managing multiple instances of GNOME Terminal, gnome-terminal-server also provides a D-Bus interface, which allows other applications to interact with GNOME Terminal programmatically. This interface can be used to create new terminal windows, tabs, and profiles, as well as to set various terminal settings such as the font and color scheme.
 
-# Chapter 4. Environment Variables
+### init
+
+TODO
+
+### kworker
+
+Kernel itself resides in memory. However it can run some tasks as processes called kworker threads. 
+The main purpose of kworker threads is to improve the overall performance and responsiveness of the system by offloading certain tasks from the CPU and executing them asynchronously. This helps to free up the CPU and allow it to focus on other tasks, thereby reducing the likelihood of system hangs, crashes, or other performance issues.
+
+Some examples of tasks that may be handled by kworker threads include disk I/O operations, network I/O, interrupt handling, and deferred work such as timers or events. By offloading these tasks to kworker threads, the CPU can continue to perform other operations without being interrupted or slowed down by these background tasks.
+
+Example:
+When a process initiates an I/O operation, the kernel receives the request and creates a kernel-level I/O request structure to represent the operation. The kernel then schedules the operation to be executed by a kworker thread.
+
+The kworker thread responsible for handling the I/O operation will then perform the following steps:
+
+- Issue the I/O request: The kworker thread will issue the I/O request to the appropriate device driver or file system module. For example, if the request is to read data from a hard disk, the kworker thread will send the request to the appropriate device driver.
+
+- Wait for the I/O operation to complete: After issuing the I/O request, the kworker thread will wait for the device driver or file system module to complete the operation. During this time, the thread is put in a blocked state, which means it does not consume CPU time and is free to handle other tasks.
+
+- Handle the completion of the I/O operation: When the device driver or file system module completes the I/O operation, it will signal the kworker thread to wake up and handle the completion of the operation. The kworker thread will then update the I/O request structure with the results of the operation and return control to the requesting process.
+
+- Clean up: The kworker thread will clean up any data structures or resources associated with the I/O operation and return to its idle state, ready to handle the next request.
+
+
+# Chapter 3. Overview of kernel
+
+## Analyzing kernel log
+
+Use `dmesg` command to show kernel logs. Kernel logs and stores the logging message in its internal buffer - ring buffer. This buffer is needed otherwise whatever needs to be logged when the system starts would be lost before logging daemon (rsyslogd).
+
+# Chapter 5. Environment Variables
 
 TERM - determines capabilities of currently running terminal emulator, e.g. gnome-terminal. Applications running under terminal use the value to determine which escape sequences can be passed to terminal emulator to display their output. Typical value on Linux based terminal with graphical support is `xterm-256color`.
 
