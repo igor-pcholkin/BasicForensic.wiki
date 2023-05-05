@@ -402,7 +402,14 @@ TODO
 
 ### kworker
 
-Kernel itself resides in memory. However it can run some tasks as processes called kworker threads. 
+The Linux kernel itself is not a process that runs in the same way as regular user-space processes. Instead, it is loaded into memory during system startup and runs in privileged mode as a part of the operating system's kernel space.
+
+Kernel space is a part of the computer's memory that is reserved for the kernel and its modules, drivers, and other system resources. It is separate from user space, which is where user applications and processes run.
+
+When the kernel is loaded into memory, it sets up its data structures, initializes hardware devices, and sets up various system services. It then waits for requests from user-space processes through system calls.
+
+When a user-space process needs to access system resources or perform privileged operations, it makes a system call to the kernel. The kernel then performs the requested operation on behalf of the user process and returns the result back to the user process.
+
 The main purpose of kworker threads is to improve the overall performance and responsiveness of the system by offloading certain tasks from the CPU and executing them asynchronously. This helps to free up the CPU and allow it to focus on other tasks, thereby reducing the likelihood of system hangs, crashes, or other performance issues.
 
 Some examples of tasks that may be handled by kworker threads include disk I/O operations, network I/O, interrupt handling, and deferred work such as timers or events. By offloading these tasks to kworker threads, the CPU can continue to perform other operations without being interrupted or slowed down by these background tasks.
