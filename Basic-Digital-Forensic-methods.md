@@ -457,6 +457,13 @@ Use `dmesg` command to show kernel logs. Kernel logs and stores the logging mess
 TODO
 https://phuoctaihuynh.wordpress.com/2019/12/05/use-proc-sysrq-trigger-in-linux/#:~:text=SysRq%20or%20%E2%80%9CSystem%20Request%E2%80%9D%20is,%2Fproc%2Fsysrq%2Dtrigger%20.
 
+# Chapter 4. System Files
+
+## /usr/share/applications
+
+This folder contains desktop shortcuts which could be placed on users desktop for quick start of applications.
+E.g. to place gnome terminal application shortcut on current user's desktop copy /usr/share/applications/org.gnome.Terminal.desktop to ~/Desktop. 
+
 # Chapter 5. Environment Variables
 
 TERM - determines capabilities of currently running terminal emulator, e.g. gnome-terminal. Applications running under terminal use the value to determine which escape sequences can be passed to terminal emulator to display their output. Typical value on Linux based terminal with graphical support is `xterm-256color`.
