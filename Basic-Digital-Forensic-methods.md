@@ -464,6 +464,11 @@ https://phuoctaihuynh.wordpress.com/2019/12/05/use-proc-sysrq-trigger-in-linux/#
 This folder contains desktop shortcuts which could be placed on users desktop for quick start of applications.
 E.g. to place gnome terminal application shortcut on current user's desktop copy /usr/share/applications/org.gnome.Terminal.desktop to ~/Desktop. 
 
+## ~/.local/share/Trash/files
+
+Contains files and folder in trash bin of current user.
+
+
 # Chapter 5. Environment Variables
 
 TERM - determines capabilities of currently running terminal emulator, e.g. gnome-terminal. Applications running under terminal use the value to determine which escape sequences can be passed to terminal emulator to display their output. Typical value on Linux based terminal with graphical support is `xterm-256color`.
