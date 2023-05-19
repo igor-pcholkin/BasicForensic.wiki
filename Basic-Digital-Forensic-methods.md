@@ -396,9 +396,55 @@ The primary purpose of the gnome-terminal-server process is to optimize the perf
 
 In addition to managing multiple instances of GNOME Terminal, gnome-terminal-server also provides a D-Bus interface, which allows other applications to interact with GNOME Terminal programmatically. This interface can be used to create new terminal windows, tabs, and profiles, as well as to set various terminal settings such as the font and color scheme.
 
-### init
+### init (systemd)
 
-TODO
+The init process is the first process that is executed by the kernel during the booting process. It has a process ID (PID) of 1 and serves as the ancestor of all other processes in the system.
+The primary role of the init process is to initialize the system and bring it to a functional state. It is responsible for executing various startup scripts and initializing critical system components, such as device drivers, file systems, and network interfaces. The init process also manages the system's runlevel, which determines the set of services and processes that should be started during the boot process.
+The "splash" argument asks to show a splash screen when starting a system.
+In Linux, the system's runlevel refers to a specific operational state of the system. Each runlevel defines a different set of services, daemons, and processes that should be started or stopped when the system boots or transitions between runlevels.
+
+Traditionally, Linux systems have used runlevels based on the System V (SysV) init system. The runlevels are represented by numbers ranging from 0 to 6, with each runlevel having a specific purpose:
+
+Runlevel 0: This runlevel is reserved for system shutdown. When the system is switched to runlevel 0, it initiates the process of shutting down all services and processes before halting the system.
+
+Runlevel 1: Also known as the single-user mode or rescue mode, this runlevel is used for system maintenance tasks. In runlevel 1, only a minimal set of services is started, providing a single-user environment with limited functionality.
+
+Runlevel 2: This runlevel is typically used for multi-user mode without networking. It starts a basic set of services required for a multi-user environment but does not activate network services.
+
+Runlevel 3: Similar to runlevel 2, this runlevel is used for a multi-user mode with networking. It starts the necessary services to enable networking functionality, allowing multiple users to log in and use the system.
+
+Runlevel 4: This runlevel is not standardized and can be used for any custom configuration or purpose. It is not assigned any specific set of services by default.
+
+Runlevel 5: This runlevel is typically used for a multi-user mode with networking and a graphical user interface (GUI). It starts all services from runlevel 3 and additionally launches a display manager to provide a graphical login screen.
+
+Runlevel 6: This runlevel is reserved for system reboot. When the system is switched to runlevel 6, it initiates the process of shutting down all services and processes before rebooting the system.
+
+To determine current runlevel use the corresponding command:
+
+`igor@igor-MacBookPro:~/passwords$ runlevel`  
+`N 5`
+
+In Ubuntu init is a symbolic link to /usr/lib/systemd/systemd  process. It means that though conceptually init and systemd are different processes in practise systemd can replace init process - providing extended functionality.
+While the init process is a standalone process that performs basic system initialization, systemd is a more comprehensive software suite that includes the init system, a service manager, a device manager, a logging system, and various other components. systemd manages the system initialization, service control, and process supervision, offering features like parallel service startup, dependency management, socket activation, and centralized logging.
+
+### systemd
+
+As already mentioned in the section related to init process, systemd is an actual replacement of init process on some systems including Ubuntu. However, systemd also can be run separately, with "--user" argument.
+When systemd is called with the --user argument, it launches an instance of systemd that is specific to the user context, as opposed to the system context. This means that it runs services and manages resources on a per-user basis, rather than system-wide.
+
+Here are the key differences between running systemd with and without the --user argument:
+
+Scope: Without --user: When systemd is invoked without the --user argument, it operates in the system-wide context. It manages system-level services, handles system initialization, and oversees resources that are shared by all users.
+
+With --user: When systemd is called with the --user argument, it operates in the per-user context. It manages user-specific services, handles user-session initialization, and oversees resources that are specific to an individual user.
+
+Service Units: Without --user: In the system-wide context, systemd manages system service units defined in system directories such as /lib/systemd/system and /etc/systemd/system. These service units are started and stopped based on the system runlevel or target.
+
+With --user: In the per-user context, systemd manages user service units defined in directories such as ~/.config/systemd/user or /usr/lib/systemd/user. These service units are associated with specific user sessions and are started and stopped when the user logs in or out.
+
+Resource Control: Without --user: Systemd in the system context has control over system resources and can manage resource limits, cgroups, and other system-wide resource configurations.
+
+With --user: When systemd is used in the user context, it manages resource limits and configurations specific to the user's session and processes. It can control per-user resource allocation, session management, and sandboxing.
 
 ### kworker
 
